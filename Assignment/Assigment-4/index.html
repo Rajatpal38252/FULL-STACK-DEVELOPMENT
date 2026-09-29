@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Help Desk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Campus Help Desk home">
+                <span class="brand-mark">CH</span>
+                <span>Campus Help Desk</span>
+            </a>
+            <span class="live-dot"><i></i> Student support, live</span>
+        </header>
+
+        <section class="intro">
+            <div>
+                <p class="eyebrow">NORTHSTAR / STUDENT SERVICES</p>
+                <h1>Make campus<br><em>work better.</em></h1>
+                <p class="intro-copy">A clear line from a small problem to the right person. Log it, track it, move on.</p>
+            </div>
+            <div class="stats" aria-label="Request summary">
+                <div class="stat"><strong id="total-count">0</strong><span>Total tickets</span></div>
+                <div class="stat"><strong id="open-count">0</strong><span>Need attention</span></div>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <aside class="form-panel">
+                <div class="panel-heading">
+                    <span class="step">01</span>
+                    <div>
+                        <p class="eyebrow">NEW TICKET</p>
+                        <h2 id="form-title">Tell us what happened</h2>
+                    </div>
+                </div>
+                <form id="request-form">
+                    <label>Student name<input id="studentName" name="studentName" required placeholder="Your full name"></label>
+                    <label>Campus email<input id="email" name="email" type="email" required placeholder="you@campus.edu"></label>
+                    <label>Category<select id="category" name="category" required><option value="">Choose a lane</option><option>IT & Wi-Fi</option><option>Facilities</option><option>Library</option><option>Academics</option><option>Safety</option><option>Other</option></select></label>
+                    <label>What needs attention?<textarea id="description" name="description" required rows="4" placeholder="Give us the useful details..."></textarea></label>
+                    <fieldset>
+                        <legend>Priority</legend>
+                        <div class="priority-options">
+                            <label><input type="radio" name="priority" value="Low" required><span class="priority low">Low</span></label>
+                            <label><input type="radio" name="priority" value="Medium"><span class="priority medium">Medium</span></label>
+                            <label><input type="radio" name="priority" value="High"><span class="priority high">High</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="form-actions"><button class="primary-button" type="submit" id="submit-button">Send request <span>-></span></button><button class="cancel-button hidden" type="button" id="cancel-button">Cancel edit</button></div>
+                    <p id="form-message" class="form-message" role="status"></p>
+                </form>
+            </aside>
+
+            <section class="requests-panel">
+                <div class="requests-heading">
+                    <div><span class="step">02</span><div><p class="eyebrow">THE QUEUE</p><h2>Recent requests</h2></div></div>
+                    <button class="refresh-button" id="refresh-button" type="button" title="Refresh requests">Refresh <span>↻</span></button>
+                </div>
+                <div id="requests-list" class="requests-list" aria-live="polite"></div>
+            </section>
+        </section>
+        <footer><span>Campus Help Desk</span><span>Built for a kinder, quicker campus.</span></footer>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
