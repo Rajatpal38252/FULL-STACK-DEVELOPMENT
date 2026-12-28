@@ -1,5 +1,6 @@
 node_modules
 client-dist
+.local-mongo-data
 .env
 .git
 *.log

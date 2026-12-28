@@ -2,6 +2,7 @@
 **/node_modules/
 **/dist/
 **/client-dist/
+**/.local-mongo-data/
 coverage/
 
 # Local configuration and secrets
