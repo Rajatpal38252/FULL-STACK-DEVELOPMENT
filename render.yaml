@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: fsd-student-management
+    runtime: node
+    rootDir: student-management
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false

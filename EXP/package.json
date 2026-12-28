@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "type": "module",
   "main": "index.js",
+  "scripts": {
+    "start": "node EXP3.js",
+    "test": "node --test"
+  },
   "dependencies": {
     "express": "^4.21.2"
   }
